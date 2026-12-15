@@ -49,11 +49,11 @@ h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { font-family: var(--serif); text-wrap: pretty; font-weight: 400; }
 h1 { font-size: clamp(2.2rem,4.1vw,3.55rem); line-height: 1.08; letter-spacing: -.045em; }
 h2 { font-size: clamp(1.55rem,2.5vw,2rem); line-height: 1.2; letter-spacing: -.033em; }
-h3 { font-size: clamp(1.1rem,1.55vw,1.23rem); line-height: 1.31; letter-spacing: -.017em; }
+h3, .citation h2 { font-size: clamp(1.1rem,1.55vw,1.23rem); line-height: 1.31; letter-spacing: -.017em; }
 h3 a { color: var(--ink); }
-h3 [lang="ja"] { font: 500 .92em/1.5 var(--sans); }
+h3 [lang="ja"], .citation h2 [lang="ja"] { font: 500 .92em/1.5 var(--sans); }
 small { font: 500 .83rem var(--sans); letter-spacing: 0; }
-main:not(.index) h2 { margin: 2rem 0 .85rem; }
+main:not(.index) h2:not(.citation > h2) { margin: 2rem 0 .85rem; }
 main:not(.index) h1 + p, .note, .summary { margin-top: 1rem; }
 .hero {
   display: grid;
@@ -134,7 +134,7 @@ main:not(.index) h1 + p, .note, .summary { margin-top: 1rem; }
   letter-spacing: .015em;
 }
 .original { display: block; color: var(--muted); font-size: .82em; margin-top: .35em; }
-.note { font-size: .88rem; color: var(--muted); }
+.note { margin-bottom: 1rem; font-size: .88rem; color: var(--muted); }
 .downloads { margin-top: .75rem; }
 @media screen and (min-width: 960px) {
   /* Quarto may wrap the h1 in its own header. The first two children share a row. */
@@ -252,6 +252,6 @@ footer > a { order: 2; }
   #top, .skip, footer, .filters, .downloads, .surface, .external { display: none; }
   h1 { font-size: 25pt; }
   h2 { font-size: 18pt; break-after: avoid; }
-  h3 { font-size: 12pt; }
+  h3, .citation h2 { font-size: 12pt; }
   .entry, .event { break-inside: avoid; padding: .7rem 0; }
 }
