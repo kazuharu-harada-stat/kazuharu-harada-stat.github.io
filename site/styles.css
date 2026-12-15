@@ -121,9 +121,10 @@ main:not(.index) h1 + p, .note, .summary { margin-top: 1rem; }
 .kind { color: var(--primary); font-size: .8rem; font-weight: 600; }
 .details > * + .kind::before { content: "·"; margin-right: .85rem; color: var(--muted); }
 .talks .journal + .kind::before { display: none; }
-.invited-badge {
+.invited-badge { margin-right: .42rem; }
+.guest-badge { margin-left: .3rem; white-space: nowrap; }
+.invited-badge, .guest-badge {
   display: inline-block;
-  margin-right: .42rem;
   border: 1px solid currentColor;
   border-radius: 4px;
   padding: .1rem .42rem;
@@ -171,9 +172,11 @@ main:not(.index) h1 + p, .note, .summary { margin-top: 1rem; }
 #grants p { text-wrap: balance; }
 .grant-title { display: block; margin-top: .28rem; font-size: .91rem; line-height: 1.65; text-wrap: balance; }
 .teaching-group h3 { font: 600 .98rem var(--sans); margin: 1.15rem 0 .65rem; color: var(--primary); }
-.teaching-group p { line-break: strict; }
-.teaching-group strong { font-weight: 600; margin-right: .6em; }
-.teaching-group .university { color: var(--muted); white-space: nowrap; }
+.teaching-group p { line-break: strict; text-wrap: pretty; }
+.teaching-group strong { font-weight: 600; }
+.teaching-group .organizer { display: inline-block; color: var(--muted); }
+.teaching-group .organizer::before { content: "· "; }
+.teaching-detail { display: block; margin-top: .16rem; color: var(--muted); }
 .teaching-group .event { padding-block: .74rem; }
 .teaching-group p, .teaching-group .event > span { font-size: .9rem; }
 .event { padding: .92rem 0; grid-template-columns: 11rem 1fr; }
@@ -225,6 +228,9 @@ footer > a { order: 2; }
   .section-heading { margin: 2.1rem 0 .9rem; }
   .entry, .event { grid-template-columns: minmax(0,1fr); gap: .3rem; padding: .95rem 0; }
   #grants .event > span { justify-content: space-between; }
+  .teaching-group p { text-wrap: balance; }
+  .teaching-group strong, .teaching-group .organizer { display: block; }
+  .teaching-group .organizer::before { content: none; }
   .year { font-size: 1rem; }
   .book-title { display: block; margin: 0; }
   .filters { gap: .3rem; margin-top: 1.1rem; padding-top: 1rem; }

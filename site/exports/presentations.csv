@@ -10,7 +10,7 @@ pres-2024-01,presented,False discovery rate control for confounder selection wit
 pres-2023-06,presented,Modeling and estimation for hierarchical ordinal outcome,,en,Harada K | Kawano S | Taguri M,0,presenter,poster,,44th Annual Conference of the International Society for Clinical Biostatistics (ISCB44),,international,2023,,,,Milan,Italy,,,,
 pres-2023-07,presented,階層的順序アウトカムに対する順序ロジットモデルと罰則つき最尤法,,ja,原田 和治 | 川野 秀一 | 田栗 正隆,0,presenter,oral,,2023年度日本計量生物学会年会,,domestic,2023,,,北海道,,,,,,
 pres-2023-08,presented,連続量の多変量解析モデルを分類問題に適用すると起きること,,ja,原田 和治,0,presenter,oral,,統計サマーセミナー2023,,domestic,2023,,,福井,,,,,,
-pres-2022-kaken-keio,presented,外れ値に頑健な因果効果の推定量,,ja,原田 和治 | 藤澤 洋徳,0,presenter,oral,,科研費シンポジウム「データサイエンスと周辺領域の双方向的理解への挑戦」,,domestic,2022-09-09,2022-09-10,2022-09-10,慶應義塾大学日吉キャンパス来往舎中会議室,,,,,,https://www.math.tsukuba.ac.jp/~aoshima-lab/jp/report_keio22.pdf
+pres-2022-kaken-keio,presented,外れ値に頑健な因果効果の推定量,,ja,原田 和治 | 藤澤 洋徳,0,presenter,oral,True,科研費シンポジウム「データサイエンスと周辺領域の双方向的理解への挑戦」,,domestic,2022-09-09,2022-09-10,2022-09-10,慶應義塾大学日吉キャンパス来往舎中会議室,,,,,,
 pres-2022-09,presented,Outlier-Resistant Doubly Robust Estimator,,en,Harada K | Fujisawa H,0,presenter,oral,,ISI-ISM-ISSAS Joint Conference,,international,2022,,,Online,,,,,,
 pres-2022-10,presented,平均因果効果の外れ値にも頑健な二重頑健推定量,,ja,原田 和治 | 藤澤 洋徳,0,presenter,oral,,2022年度日本計量生物学会年会,,domestic,2022,,,,東京,,,,,
 pres-2021-11,presented,外れ値に頑健な二重ロバスト推定法,,ja,原田 和治 | 藤澤 洋徳,0,presenter,poster,,2021年度 統計関連学会連合大会,,domestic,2021,,,オンライン,,,,,,
