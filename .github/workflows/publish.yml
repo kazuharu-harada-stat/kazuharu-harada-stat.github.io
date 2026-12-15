@@ -1,0 +1,61 @@
+name: Publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: github.repository == 'kazuharu-harada-stat/kazuharu-harada-stat.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify the release tree and checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          files=(
+            .github/workflows/publish.yml README.md
+            site/assets/{density.svg,mark.svg,portrait.png}
+            site/{index,cv,presentations,publications,research,teaching}.html
+            site/exports/{presentations.csv,publications.bib,publications.csv}
+            site/{robots.txt,sitemap.xml,styles.css}
+          )
+          git ls-tree -r --format='%(objectmode) %(path)' "$GITHUB_SHA" | sort |
+            cmp -s - <(printf '100644 %s\n' "${files[@]}" | sort)
+          find . -mindepth 1 -path ./.git -prune -o -printf '%P\0' | sort -z |
+            cmp -s - <(printf '%s\0' .github .github/workflows site site/{assets,exports} "${files[@]}" | sort -z)
+          for file in "${files[@]}"; do
+            [[ -f "$file" && -s "$file" && ! -L "$file" && ! -x "$file" && $(stat -c %h "$file") == 1 ]]
+          done
+          git diff --quiet "$GITHUB_SHA" --
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5.0.0
+        with:
+          path: site
+
+  deploy:
+    needs: package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1
